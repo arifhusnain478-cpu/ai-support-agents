@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Support — Band of Agents</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrapper">
+
+        <!-- LEFT: Main chat area -->
+        <div class="container">
+            <header>
+                <h1>🤖 AI Customer Support</h1>
+                <p>Powered by 4 agents collaborating through <strong>Band</strong></p>
+            </header>
+
+            <!-- Agent pipeline -->
+            <div class="pipeline">
+                <div class="agent" id="agent1">
+                    <span class="icon">🔍</span>
+                    <span>Classifier</span>
+                </div>
+                <div class="arrow">→</div>
+                <div class="agent" id="agent2">
+                    <span class="icon">🧠</span>
+                    <span>Resolver</span>
+                </div>
+                <div class="arrow">→</div>
+                <div class="agent" id="agent3">
+                    <span class="icon">✍️</span>
+                    <span>Responder</span>
+                </div>
+                <div class="arrow">→</div>
+                <div class="agent" id="agent4">
+                    <span class="icon">🚨</span>
+                    <span>Escalation</span>
+                </div>
+            </div>
+
+            <!-- Chat box -->
+            <div class="chat-box" id="chatBox">
+                <div class="message bot">
+                    Hello! I'm an AI support agent. Ask me anything about billing, accounts, or technical issues.
+                </div>
+            </div>
+
+            <!-- Quick questions -->
+            <div class="quick-replies">
+                <button class="quick-btn" onclick="quickSend('I was charged twice')">💳 Charged twice</button>
+                <button class="quick-btn" onclick="quickSend('I cannot login to my account')">🔐 Can\'t login</button>
+                <button class="quick-btn" onclick="quickSend('I want a refund')">💰 Refund request</button>
+                <button class="quick-btn" onclick="quickSend('App is not working')">🐛 App broken</button>
+            </div>
+
+            <!-- Input -->
+            <div class="input-area">
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Type your question here..."
+                    onkeypress="handleKeyPress(event)"
+                />
+                <button onclick="sendMessage()">Send</button>
+            </div>
+
+            <div class="meta" id="metaInfo"></div>
+        </div>
+
+        <!-- RIGHT: Agent trace panel -->
+        <div class="trace-container">
+            <div class="trace-header">
+                📡 Band Agent Trace
+                <span class="trace-subtitle">Live view of agent collaboration</span>
+            </div>
+            <div class="trace-panel" id="tracePanel">
+                <div class="trace-placeholder">Agent trace will appear here after your query...</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
